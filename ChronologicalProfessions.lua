@@ -1,4 +1,11 @@
 local skipMaxed = true
+local debugEnabled = false
+
+local function debugPrint(...)
+    if debugEnabled then
+        print("ChronologicalProfessions:", ...)
+    end
+end
 
 -- Secondary profession skill lines missing from
 -- GetAllProfessionTradeSkillLines().
@@ -54,7 +61,7 @@ end
 local target = selectTargetExpansion(getLearnedExpansions(186))
 
 if target then
-    print("CP Target:", target.professionName,
+    debugPrint("CP Target:", target.professionName,
         target.skillLevel, target.maxSkillLevel)
 end
 
@@ -71,10 +78,10 @@ hooksecurefunc(ProfessionsBookFrame, "FormatProfession", function(self, frame, i
 
     local expansions = getLearnedExpansions(professionID)
 
-    print("CP:", professionID, frame.skillName, #expansions)
+    debugPrint("CP:", professionID, frame.skillName, #expansions)
 
     for _, info in ipairs(expansions) do
-        print("  ", info.professionName,
+        debugPrint("  ", info.professionName,
             info.skillLevel, info.maxSkillLevel)
     end
 
@@ -128,7 +135,7 @@ eventFrame:SetScript("OnEvent", function(self, event)
         selectionPending = false
 
         if target then
-            print("CP: Selecting", target.professionName)
+            debugPrint("CP: Selecting", target.professionName)
 
             C_Timer.After(0, function()
                 EventRegistry:TriggerEvent(
@@ -139,4 +146,4 @@ eventFrame:SetScript("OnEvent", function(self, event)
     end
 end)
 
-print("ChronologicalProfessions loaded.")
+print("|cffffd100ChronologicalProfessions|r loaded.")
