@@ -3,7 +3,7 @@ local debugEnabled = false
 
 local function debugPrint(...)
     if debugEnabled then
-        print("ChronologicalProfessions:", ...)
+        print("|cffffd100ChronologicalProfessions|r:", ...)
     end
 end
 
@@ -29,8 +29,19 @@ local function getLearnedExpansions(professionID)
     local skillLines = secondarySkillLines[professionID]
         or C_TradeSkillUI.GetAllProfessionTradeSkillLines()
 
+    debugPrint("Profession", professionID, "Skill lines:", #skillLines)
+
     for _, skillLineID in ipairs(skillLines) do
         local info = C_TradeSkillUI.GetProfessionInfoBySkillLineID(skillLineID)
+
+        if info and info.parentProfessionID == professionID then
+            debugPrint(
+                skillLineID,
+                info.professionName,
+                info.skillLevel,
+                info.maxSkillLevel
+            )
+        end
 
         if info
             and info.parentProfessionID == professionID
@@ -78,7 +89,8 @@ hooksecurefunc(ProfessionsBookFrame, "FormatProfession", function(self, frame, i
 
     local expansions = getLearnedExpansions(professionID)
 
-    debugPrint("CP:", professionID, frame.skillName, #expansions)
+    -- debugPrint("CP:", professionID, frame.skillName, #expansions)
+    debugPrint("Profession", professionID, "Expansions found:", #expansions)
 
     for _, info in ipairs(expansions) do
         debugPrint("  ", info.professionName,
@@ -110,38 +122,15 @@ eventFrame:RegisterEvent("TRADE_SKILL_CLOSE")
 
 eventFrame:SetScript("OnEvent", function(self, event)
     if event == "TRADE_SKILL_SHOW" then
-        selectionPending = true
-
-    elseif event == "TRADE_SKILL_CLOSE" then
-        selectionPending = false
-
-    elseif event == "TRADE_SKILL_LIST_UPDATE" then
-        if not selectionPending then
-            return
-        end
-
-        if C_TradeSkillUI.IsDataSourceChanging() then
-            return
-        end
-
         local expansions = C_TradeSkillUI.GetChildProfessionInfos()
-
-        if #expansions == 0 then
-            return
-        end
-
         local target = selectTargetExpansion(expansions)
-
-        selectionPending = false
 
         if target then
             debugPrint("CP: Selecting", target.professionName)
 
-            C_Timer.After(0, function()
-                EventRegistry:TriggerEvent(
-                    "Professions.SelectSkillLine", target
-                )
-            end)
+            C_TradeSkillUI.SetProfessionChildSkillLineID(
+                target.professionID
+            )
         end
     end
 end)
