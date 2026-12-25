@@ -125,13 +125,19 @@ eventFrame:SetScript("OnEvent", function(self, event)
         local expansions = C_TradeSkillUI.GetChildProfessionInfos()
         local target = selectTargetExpansion(expansions)
 
-        if target then
-            debugPrint("CP: Selecting", target.professionName)
+        C_TradeSkillUI.SetProfessionChildSkillLineID(
+            target.professionID
+        )
+    end
+end)
 
-            C_TradeSkillUI.SetProfessionChildSkillLineID(
-                target.professionID
-            )
-        end
+hooksecurefunc(Professions, "ApplyfilterSet", function(filterSet)
+    print("CP: ApplyfilterSet")
+
+    if filterSet then
+        DevTools_Dump(filterSet)
+    else
+        print("CP: No filter set")
     end
 end)
 
