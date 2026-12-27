@@ -10,7 +10,7 @@ local defaults = {
 local function createSettingsWindow()
     local window = CreateFrame("Frame", addonName .. "SettingsFrame", UIParent, "BasicFrameTemplate")
     window:Hide()
-    window:SetSize(390, 150)
+    window:SetSize(390, 260)
     window:SetPoint("CENTER")
     window:SetFrameStrata("DIALOG")
     window:SetClampedToScreen(true)
@@ -41,6 +41,25 @@ local function createSettingsWindow()
     checkbox:SetScript("OnClick", function(self)
         addon.db.skipMaxed = self:GetChecked() == true
     end)
+
+    local enabled = CreateFrame("CheckButton", nil, window, "UICheckButtonTemplate")
+    enabled:SetPoint("TOPLEFT", 16, -124)
+    enabled:SetHitRectInsets(0, -165, 0, 0)
+    local hotkeyLabel = enabled:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    hotkeyLabel:SetPoint("LEFT", enabled, "RIGHT", 2, 0)
+    hotkeyLabel:SetText("Enable Cooking hotkey")
+
+    local keyLabel = window:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    keyLabel:SetPoint("TOPLEFT", 50, -172)
+    keyLabel:SetText("Cooking hotkey")
+    local keyButton = CreateFrame("Button", nil, window, "UIPanelButtonTemplate")
+    keyButton:SetSize(176, 26)
+    keyButton:SetPoint("RIGHT", window, "TOPRIGHT", -22, -178)
+    local hint = window:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    hint:SetPoint("TOPLEFT", 50, -204)
+    hint:SetWidth(315)
+    hint:SetJustifyH("LEFT")
+    addon.SetupHotkeyInput(window, enabled, keyButton, hint)
     return window
 end
 

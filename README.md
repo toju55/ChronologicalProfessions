@@ -51,7 +51,13 @@ Drag the hourglass around the minimap to reposition it. Its position is saved ac
 | Enabled (default) | Select the oldest unfinished expansion, or the newest learned expansion if all are complete. |
 | Disabled | Select the oldest learned expansion, even if it is already maxed out. |
 
-Reopen the profession window to apply the change. The Cooking hotkey settings are reserved for a future update.
+Reopen the profession window to apply the change.
+
+### Cooking hotkey
+
+Select **Enable Cooking hotkey** to open Cooking without an action bar slot. This option is off by default. Click the key button and press a keyboard shortcut (default `ALT-C`), or press **Esc** to cancel. If the key is already bound on this character, the previous selection is kept.
+
+The shortcut is saved account-wide. The addon applies a temporary binding only on characters with Cooking and a free key. Disabling the option removes the binding and keeps your saved shortcut. Binding changes during combat take effect after combat ends.
 
 ## Known Limitations
 
