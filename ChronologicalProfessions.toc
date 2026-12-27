@@ -1,7 +1,11 @@
 ## Interface: 120107
 ## Title: ChronologicalProfessions
+## IconTexture: 525134
 ## Notes: Displays and selects profession expansions in chronological order.
-## Version: 0.0.4
+## Version: 0.0.5
 ## RequiredDeps: Blizzard_ProfessionsBook
+## SavedVariables: ChronologicalProfessionsDB
 
-ChronologicalProfessions.lua
+Settings.lua
+Professions.lua
+Keybindings.lua

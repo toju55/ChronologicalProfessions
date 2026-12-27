@@ -40,14 +40,14 @@ Designed for primary professions, including gathering professions, as well as Co
 
 ## Configuration
 
-The addon currently has no graphical settings menu. The `skipMaxed` option can be changed directly in `ChronologicalProfessions.lua`:
+Settings are saved account-wide. Until the settings menu is available, use `/run ChronologicalProfessionsDB.skipMaxed = false` in chat to include completed expansions. Use `true` to restore the default.
 
 | Value | Behavior |
 | --- | --- |
 | `true` (default) | Select the oldest learned expansion that is not maxed out. |
 | `false` | Select the oldest learned expansion, even if it is already maxed out. |
 
-Reload the UI after changing this option.
+Reopen the profession window to apply the change. The Cooking hotkey settings are reserved for a future update.
 
 ## Known Limitations
 
