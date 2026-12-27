@@ -40,12 +40,16 @@ Designed for primary professions, including gathering professions, as well as Co
 
 ## Configuration
 
-Settings are saved account-wide. Until the settings menu is available, use `/run ChronologicalProfessionsDB.skipMaxed = false` in chat to include completed expansions. Use `true` to restore the default.
+Click the minimap hourglass to open the settings window directly, or choose **Options → AddOns → ChronologicalProfessions → Open settings**. Changes are saved account-wide. Close the window with **Esc** or **X**.
+
+Drag the hourglass around the minimap to reposition it. Its position is saved account-wide unless a minimap button manager controls it.
+
+### Skip completed expansions
 
 | Value | Behavior |
 | --- | --- |
-| `true` (default) | Select the oldest learned expansion that is not maxed out. |
-| `false` | Select the oldest learned expansion, even if it is already maxed out. |
+| Enabled (default) | Select the oldest unfinished expansion, or the newest learned expansion if all are complete. |
+| Disabled | Select the oldest learned expansion, even if it is already maxed out. |
 
 Reopen the profession window to apply the change. The Cooking hotkey settings are reserved for a future update.
 
